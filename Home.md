@@ -16,17 +16,21 @@ scopeBuilder("example") {
             flowResource(120L)
         }
     }
-    containers {
-        container<Long> {
+    containers { // 5) containers configuration block
+        container<Long> { // 6) the configuration block of a specific container with the Long type
             bindToResource()
         }
     }
-    threads {
-        eventThread<SetLong>() bind { state: Long, event ->
+    threads { // 7) event-threads configuration block
+        eventThread<SetLong>() bind { state: Long, event -> // 8) event handler
             event.new
         }
     }
 }
 ```
 
+The following example demonstrates the creation of a scope (2) named "example." The name of the scope serves as a unique key used to access that particular scope. Inside the configuration block of the scope, there are configuration blocks for the components of the scope (3) (5) (7).
+
+
+The resources block (3) describes the configuration of resources. The role of resources in the system is to provide pre-configured data of a known type. Currently, there is a restriction that a resource must be unique within a single scope. There is a type of resource that provides access not to a specific value but to a stream of data values of a specified type (4). Information about resources and their types will be further detailed in other sections.
 
