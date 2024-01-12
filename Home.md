@@ -34,3 +34,4 @@ The following example demonstrates the creation of a scope (2) named "example." 
 
 The resources block (3) describes the configuration of resources. The role of resources in the system is to provide pre-configured data of a known type. Currently, there is a restriction that a resource must be unique within a single scope. There is a type of resource that provides access not to a specific value but to a stream of data values of a specified type (4). Information about resources and their types will be further detailed in other sections.
 
+Event threads are a mechanism for declaring and configuring event handlers (7). Each handler expects messages of a specific type (1) (6). Details about event handling methods will be provided later.
