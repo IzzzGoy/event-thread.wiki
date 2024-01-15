@@ -12,10 +12,10 @@ data class FourEvent(val filed: String) : OtherEvent()
 
 scopeBuilder("name") {
     threads {
-        eventThread<FirstEvent>() { 
+        eventThread<FirstEvent> { 
             //Will work
         }
-        eventThread<OtherEvent>() { 
+        eventThread<OtherEvent> { 
             //Will be executed for OtherEvent itself but can process ThirdEvent and FourEvent too
         }
     }
