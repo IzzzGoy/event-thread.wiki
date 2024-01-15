@@ -27,5 +27,24 @@ scopeBuilder(name) {
 }
 ```
 
-## Transforms
 
+## Transforms and state types
+
+It is also worth noting the existence of two states for the container. The internal state reflects the state of the resource wrapped by the container. Even in cases where the container is created without specifying a resource using the function `container(initial) { ... }`, the resource is implicitly created. All modifications to the container's state interact with the internal state.
+
+The need for allocating an external state is driven by the ability to interact with containers through the transformation mechanism. This mechanism applies a certain rule to the container's state, modifying it. The result of these interactions is the external state of the container. The calculation of the new external state occurs when the state of any of the interacting containers changes.
+
+Example:
+```kotlin
+containers {
+   container<Long> {
+      bindToResource()
+   }
+   container<Int> {
+      bindToResource()
+      transform { other: Long, current ->
+          current * other.toInt()
+      }
+   }
+}
+```
