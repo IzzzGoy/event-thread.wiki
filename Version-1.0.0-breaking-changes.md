@@ -76,3 +76,53 @@ eventThread<SomeEvent> { ... }
 ///New way
 thread<SomeEvent>().end { ... }
 ```
+
+
+# State Save and Reusing in Compose Module
+
+In the Compose module, you can save and restore the state of widgets. This is made possible via scope parameters under the hood. Here's how to manage state in your widgets:
+
+## Saving Widget State Across View Disposal
+
+To save a widget's state even when the view is disposed of, set the widget parameter `isSavable` to `true`.
+
+```kotlin
+widget(Class::class, isSavable = true) { state ->
+    /// widget
+}
+```
+
+## Restoring State with Scope Parameters
+
+To restore state, you can access scope parameters. Here’s an example:
+
+```kotlin
+val res by observable<Int> {
+    flowResource(it.resolve<Int>())
+}
+
+scopeBuilder(name) { params ->
+    val dc by datacontainer(res {
+        param<Int> {
+            scopeParams[Int::class]?.invoke() as Int? ?: 12
+        }
+    }) {
+        // Data container logic
+    }
+}
+```
+
+### Note
+
+Saved state overrides the original scope parameters if you use it for this type.
+
+## Implementing a State Saver
+
+The state saver is just an interface. You can implement it and provide it through local composition. To remove saved state on demand:
+
+```kotlin
+val localSaver = LocalStateSaver.current
+localSaver.remove(Class::class)
+```
+
+By following these steps, you can effectively manage and reuse state in your Compose module, ensuring a smoother and more consistent user experience.
